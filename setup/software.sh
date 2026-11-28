@@ -9,6 +9,9 @@ family="$(os_family)"
 declare -A DESC=(
     [chrome]="Google Chrome"
     [discord]="Discord"
+    [orcaslicer]="OrcaSlicer"
+    [prismlauncher]="Prism Launcher"
+    [r2modman]="r2modman"
     [slack]="Slack"
     [spotify]="Spotify"
     [texlive]="LaTeX (texlive)"
@@ -17,7 +20,8 @@ declare -A DESC=(
 )
 options=(chrome discord slack spotify)
 case "$family" in
-    Archlinux|RedHat) options+=(texlive) ;;
+    Archlinux) options+=(texlive) ;;
+    RedHat) options+=(texlive orcaslicer prismlauncher r2modman) ;;
 esac
 options+=(wechat zathura)
 
@@ -91,6 +95,9 @@ EOF
     want chrome && pkgs+=(google-chrome-stable)
     want texlive && pkgs+=(texlive-scheme-medium latexmk)
     want zathura && pkgs+=(zathura zathura-pdf-poppler)
+    want orcaslicer && sudo dnf copr enable -y chirikrat/OrcaSlicer-rpm && pkgs+=(orca-slicer)
+    want prismlauncher && sudo dnf copr enable -y g3tchoo/prismlauncher && pkgs+=(prismlauncher)
+    want r2modman && sudo dnf copr enable -y garecrow/r2modmanplus && pkgs+=(r2modman)
     sudo dnf install -y "${pkgs[@]}"
     if want discord && ! rpm -q discord >/dev/null 2>&1; then
         curl -fsSL "https://discord.com/api/download?platform=linux&format=rpm" -o /tmp/discord.rpm
