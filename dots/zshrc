@@ -34,6 +34,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export SUDO_EDITOR="nvim"
 [ -d /usr/local/texlive/2025/bin/x86_64-linux ] && export PATH="/usr/local/texlive/2025/bin/x86_64-linux:$PATH"
+[ -d /opt/homebrew/opt/llvm/bin ] && export PATH="$PATH:/opt/homebrew/opt/llvm/bin"
 
 # Oh My Zsh
 if [ -d "$HOME/.oh-my-zsh" ]; then
