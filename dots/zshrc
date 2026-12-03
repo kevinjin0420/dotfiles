@@ -81,6 +81,11 @@ unset cubeclt_dir
 
 export PATH="/home/kevinjin/.pixi/bin:$PATH"
 
+# ESP-IDF: sourced on demand since it shadows the system python3; picks the last installed EIM version
+idf_activation_scripts=("$HOME"/.espressif/tools/activate_idf_*.sh(N))
+(( ${#idf_activation_scripts} )) && alias get_idf=". ${idf_activation_scripts[-1]}"
+unset idf_activation_scripts
+
 # BEGIN MROVER
 [[ -f "/home/kevinjin/ros2_ws/src/mrover/scripts/mrover-portable.zshenv" ]] && source "/home/kevinjin/ros2_ws/src/mrover/scripts/mrover-portable.zshenv"
 # END MROVER

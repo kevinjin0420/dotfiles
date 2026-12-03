@@ -92,6 +92,19 @@ class setup, opt-in. Symlinks `eecs482/version482.vim` (course staff editor
 plugin that auto-snapshots work to `*.version482` repos) into `~/.vim/plugin/`
 and `~/.local/share/nvim/site/plugin/`, and installs `boost-devel` on Fedora. See `eecs482/README.md`.
 
+### `esp-idf.sh`
+
+ESP-IDF for ESP32 firmware, opt-in
+
+- installs build deps per OS, since EIM only installs prerequisites on Windows
+- adds Espressif's signed [EIM](https://docs.espressif.com/projects/idf-im-ui/en/latest/) package repo and installs `eim-cli`
+  - dnf, apt, pacman, or brew depending on OS
+- runs `eim install -i release-v6.2 -t esp32s3`
+  - ESP-IDF, the toolchain, and the python env all go under `~/.espressif`
+  - telemetry off via `EIM_DO_NOT_TRACK`
+
+run `get_idf` in a shell to put `idf.py` and the toolchain on PATH, or `eim shell` for a subshell
+
 ### `envycontrol.sh`
 
 installs [envycontrol](https://github.com/bayasdev/envycontrol) for Nvidia Optimus GPU switching, Fedora only for now
