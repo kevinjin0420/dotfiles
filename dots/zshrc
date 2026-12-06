@@ -95,3 +95,6 @@ if [[ -d "${MROVER_REPO:-$HOME/mrover-ros2}/" ]]; then
     alias sim="ros2 launch mrover simulator.launch.py"
 fi
 
+
+# opencode
+export PATH=/home/kevinjin/.opencode/bin:$PATH

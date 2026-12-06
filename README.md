@@ -86,6 +86,9 @@ simplified chinese input method on kde
 
 tries to make claude more usable
 
+- symlinks `claude/*` into `~/.claude`
+- symlinks the opencode config, which points at the local llama-server on `127.0.0.1:8090`
+
 ### `eecs482.sh`
 
 class setup, opt-in. Symlinks `eecs482/version482.vim` (course staff editor

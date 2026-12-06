@@ -11,3 +11,5 @@ ensure_dir "$user_home/.claude"
 for f in "$dotfiles_dir"/claude/*; do
     symlink "$f" "$user_home/.claude/$(basename "$f")"
 done
+
+symlink "$dotfiles_dir/config/opencode/opencode.jsonc" "$user_home/.config/opencode/opencode.jsonc"
