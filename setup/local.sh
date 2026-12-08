@@ -77,5 +77,8 @@ for src in "${!dotfile_links[@]}"; do
 done
 
 if [[ "$family" != "Darwin" ]]; then
+    if getent group dialout >/dev/null; then
+        sudo usermod -aG dialout "$USER"
+    fi
     sudo "$dotfiles_dir/scripts/deploy_udev.sh"
 fi
