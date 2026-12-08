@@ -24,5 +24,41 @@
         },
       },
     },
+
+    "openuncensored": {
+      "name": "OpenUncensored",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.openuncensored.com/v1",
+      },
+      "models": {
+        "deepseek-v4.1-flash-1017-uncensored": {
+          "modelID": "deepseek-v4.1-flash-1017-uncensored",
+          "name": "DeepSeek V4.1 Flash Uncensored",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536,
+          },
+        },
+        "qwen4-35b-a3b-uncensored": {
+          "modelID": "qwen4-35b-a3b-uncensored",
+          "name": "Qwen4 35B A3B Uncensored",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536,
+          },
+        },
+      },
+    },
   },
 }
