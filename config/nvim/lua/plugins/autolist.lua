@@ -2,6 +2,18 @@ return {
   "gaoDean/autolist.nvim",
   ft = "markdown",
   opts = {},
+  config = function(_, opts)
+    local autolist = require("autolist")
+    autolist.setup(opts)
+    local insert_bullet = autolist.new_bullet
+    autolist.new_bullet = function()
+      local previous_line = vim.fn.getline(vim.fn.line(".") - 1)
+      local parent_marker = previous_line:match("^%s*([-*+]%s+)") or previous_line:match("^%s*(%d+[.)]%s+)") or ""
+      -- autolist indents bullets after a colon by a fixed 4 spaces, which markdown ignores after a paragraph
+      require("autolist.config").tab = string.rep(" ", #parent_marker)
+      insert_bullet()
+    end
+  end,
   keys = {
     {
       "<CR>",
