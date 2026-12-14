@@ -1,5 +1,6 @@
 {
   "model": "opus",
+  "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
   "enabledPlugins": {
     "ponytail@ponytail": true,
@@ -14,6 +15,8 @@
       }
     }
   },
+  "spinnerTipsEnabled": false,
+  "clawdFileProgressEnabled": false,
   "effortLevel": "medium",
   "modelSettings": {
     "claude-sonnet-5": {
@@ -23,13 +26,17 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
     }
   },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
+  "prefersReducedMotion": true,
+  "timeFormat": "24-hour",
   "theme": "dark",
   "verbose": true,
-  "switchModelsOnFlag": false,
-  "autoCompactEnabled": false
+  "autoCompactEnabled": true,
+  "idleCompaction": false,
+  "switchModelsOnFlag": false
 }
