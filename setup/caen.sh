@@ -59,5 +59,4 @@ cat <<EOF
 nvim $neovim_release installed to ~/.local/opt/$neovim_dir; ~/.local/bin is added to PATH by zshrc.
 Login shell stays bash; ~/.bash_profile execs zsh on interactive sessions.
 Run nvim once to let LazyVim sync plugins. Watch AFS quota: fs listquota ~
-eecs482 setup is separate: ./setup/eecs482.sh
 EOF

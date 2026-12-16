@@ -89,12 +89,6 @@ tries to make claude more usable
 - symlinks `claude/*` into `~/.claude`
 - symlinks the opencode config, which points at the local llama-server on `127.0.0.1:8090`
 
-### `eecs482.sh`
-
-class setup, opt-in. Symlinks `eecs482/version482.vim` (course staff editor
-plugin that auto-snapshots work to `*.version482` repos) into `~/.vim/plugin/`
-and `~/.local/share/nvim/site/plugin/`, and installs `boost-devel` on Fedora. See `eecs482/README.md`.
-
 ### `esp-idf.sh`
 
 ESP-IDF for ESP32 firmware, opt-in
