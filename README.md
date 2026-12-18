@@ -102,6 +102,16 @@ ESP-IDF for ESP32 firmware, opt-in
 
 run `get_idf` in a shell to put `idf.py` and the toolchain on PATH, or `eim shell` for a subshell
 
+### `tailscale.sh`
+
+tailscale, opt-in
+
+- official install script on linux, which also enables `tailscaled`
+- `tailscale-app` cask on macOS, log in from the app
+- logs in on first run only
+- `--operator` so `tailscale` works without sudo
+- `--accept-routes`, since linux ignores routes other machines share without it
+
 ### `envycontrol.sh`
 
 installs [envycontrol](https://github.com/bayasdev/envycontrol) for Nvidia Optimus GPU switching, Fedora only for now
