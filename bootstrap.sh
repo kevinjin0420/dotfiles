@@ -17,16 +17,16 @@ if [ ! -d "$DOTFILES_DIR/.git" ]; then
 fi
 
 echo -e "${BLUE}Running local setup...${NC}"
-"$DOTFILES_DIR/setup/local.sh"
+"$DOTFILES_DIR/scripts/local.sh"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
     echo -e "${BLUE}Running macOS setup...${NC}"
-    "$DOTFILES_DIR/setup/macos.sh"
+    "$DOTFILES_DIR/scripts/macos.sh"
 fi
 
 if command -v kwriteconfig6 &>/dev/null; then
     echo -e "${BLUE}Running KDE setup...${NC}"
-    "$DOTFILES_DIR/setup/kde.sh"
+    "$DOTFILES_DIR/scripts/kde.sh"
 fi
 
 echo -e "${GREEN}Setup complete!${NC}"

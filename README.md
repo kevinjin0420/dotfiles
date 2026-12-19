@@ -15,7 +15,7 @@ for a freshly installed OS:
 
 - install git
 - clone this repo
-- run `./setup/local.sh` to start
+- run `./scripts/local.sh` to start
 
 OR, bootstrap script:
 
@@ -26,12 +26,12 @@ curl -fsSL https://dotfiles.kevinjin.dev | bash
 then, run scripts as needed:
 
 ```sh
-./setup/<script.sh>
+./scripts/<script.sh>
 ```
 
 ---
 
-## Setup scripts
+## Entry points
 
 ### `local.sh`
 
@@ -64,6 +64,10 @@ Main setup
 ### `caen.sh`
 
 umich caen, headless AND no sudo
+
+## Other scripts
+
+`bootstrap.sh` runs `kde.sh` and `macos.sh` when they apply, the rest are opt-in
 
 ### `kde.sh`
 

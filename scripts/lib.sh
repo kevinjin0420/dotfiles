@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for setup/*.sh. Source this, don't execute it directly.
+# Shared helpers for scripts/*.sh. Source this, don't execute it directly.
 
 os_family() {
     if [[ "${OSTYPE:-}" == darwin* ]]; then

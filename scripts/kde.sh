@@ -18,7 +18,7 @@ klassy_installed() {
 if ! klassy_installed; then
     case "$(os_family)" in
         Archlinux)
-            command -v yay >/dev/null || { echo "yay not found -- run setup/software.sh first" >&2; exit 1; }
+            command -v yay >/dev/null || { echo "yay not found -- run scripts/software.sh first" >&2; exit 1; }
             yay -S --noconfirm --needed klassy
             ;;
         RedHat)
@@ -134,7 +134,7 @@ kwc --file kdeglobals --group KDE --key LookAndFeelPackage org.kde.breezedark.de
 kwc --file kdeglobals --group General --key TerminalApplication "$kitty_bin"
 
 ui_font_family="JetBrains Mono NL"
-fc-list "$ui_font_family" | grep -q . || { echo "$ui_font_family not installed -- run setup/local.sh first" >&2; exit 1; }
+fc-list "$ui_font_family" | grep -q . || { echo "$ui_font_family not installed -- run scripts/local.sh first" >&2; exit 1; }
 qt_font() { echo "$ui_font_family,$1,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0"; }
 kwc --file kdeglobals --group General --key font "$(qt_font 10)"
 kwc --file kdeglobals --group General --key fixed "$(qt_font 10)"

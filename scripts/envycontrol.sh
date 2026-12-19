@@ -13,7 +13,7 @@ case "$family" in
 esac
 
 if [[ "$family" == "Archlinux" ]]; then
-    command -v yay >/dev/null || { echo "yay not found -- run setup/software.sh first to bootstrap the AUR helper" >&2; exit 1; }
+    command -v yay >/dev/null || { echo "yay not found -- run scripts/software.sh first to bootstrap the AUR helper" >&2; exit 1; }
 fi
 
 if [[ "$family" == "RedHat" ]]; then

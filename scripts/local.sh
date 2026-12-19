@@ -28,7 +28,6 @@ setup_zsh_omz "$user_home"
 "$script_dir/kitty.sh"
 
 ensure_dir "$user_home/.local/bin"
-symlink "$dotfiles_dir/scripts/git-set-author" "$user_home/.local/bin/git-set-author"
 
 ensure_dir \
     "$user_home/.config/tmux" \
