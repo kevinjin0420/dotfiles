@@ -46,7 +46,7 @@ Archlinux)
         (cd "$tmp_yay" && makepkg -si --noconfirm)
         rm -rf "$tmp_yay"
     fi
-    pkgs=(github-cli sl fastfetch btop gti cowsay wl-clipboard aws-cli-bin)
+    pkgs=(github-cli sl fastfetch btop gti cowsay wl-clipboard aws-cli-bin networkmanager)
     want chrome && pkgs+=(google-chrome)
     want texlive && pkgs+=(texlive-basic texlive-latexextra texlive-fontsrecommended)
     want discord && pkgs+=(discord)
@@ -56,7 +56,7 @@ Archlinux)
     yay -S --noconfirm --needed "${pkgs[@]}"
     ;;
 Debian)
-    pkgs=(gh sl fastfetch btop gti cowsay wl-clipboard awscli)
+    pkgs=(gh sl fastfetch btop gti cowsay wl-clipboard awscli network-manager)
     if want chrome; then
         sudo install -d -m 0755 /etc/apt/keyrings
         sudo curl -fsSL https://dl.google.com/linux/linux_signing_key.pub -o /etc/apt/keyrings/google.asc
@@ -91,7 +91,7 @@ enabled=1
 gpgcheck=1
 gpgkey=https://cli.github.com/packages/githubcli-archive-keyring.asc
 EOF
-    pkgs=(gh sl fastfetch btop gti cowsay wl-clipboard awscli2)
+    pkgs=(gh sl fastfetch btop gti cowsay wl-clipboard awscli2 NetworkManager-tui)
     want chrome && pkgs+=(google-chrome-stable)
     want texlive && pkgs+=(texlive-scheme-medium latexmk)
     want zathura && pkgs+=(zathura zathura-pdf-poppler)
