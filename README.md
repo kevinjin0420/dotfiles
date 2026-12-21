@@ -114,7 +114,9 @@ tailscale, opt-in
 - `tailscale-app` cask on macOS, log in from the app
 - logs in on first run only
 - `--operator` so `tailscale` works without sudo
-- `--accept-routes`, since linux ignores routes other machines share without it
+- asks whether to `--accept-routes`, since linux ignores routes other machines share without it
+  - yes for machines that travel
+  - no for machines on the home LAN, whose replies to LAN peers would otherwise leave through Tailscale and be dropped
 
 ### `envycontrol.sh`
 

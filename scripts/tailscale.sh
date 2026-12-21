@@ -15,5 +15,10 @@ command -v tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh |
 
 # Re-running `up` on a logged-in node fails unless every earlier flag is repeated, so only log in once.
 tailscale status >/dev/null 2>&1 || sudo tailscale up
-# Linux ignores routes shared by other machines without --accept-routes.
-sudo tailscale set --operator="$USER" --accept-routes
+# A machine on the routed LAN must not accept routes, or its replies to LAN peers leave through Tailscale and are dropped.
+read -rp "Accept routes other machines share (no for machines on the home LAN)? [Y/n] " ans
+case "$ans" in
+[nN]*) accept_routes=false ;;
+*) accept_routes=true ;;
+esac
+sudo tailscale set --operator="$USER" --accept-routes="$accept_routes"
