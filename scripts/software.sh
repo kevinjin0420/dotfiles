@@ -20,8 +20,8 @@ declare -A DESC=(
 )
 options=(chrome discord slack spotify)
 case "$family" in
-    Archlinux) options+=(texlive) ;;
-    RedHat) options+=(texlive orcaslicer prismlauncher r2modman) ;;
+Archlinux) options+=(texlive) ;;
+RedHat) options+=(texlive orcaslicer prismlauncher r2modman) ;;
 esac
 options+=(wechat zathura)
 
@@ -30,8 +30,8 @@ echo "Select software to install (Enter = yes):"
 for key in "${options[@]}"; do
     read -rp "  Install ${DESC[$key]}? [Y/n] " ans
     case "$ans" in
-        [nN]*) INSTALL[$key]=0 ;;
-        *) INSTALL[$key]=1 ;;
+    [nN]*) INSTALL[$key]=0 ;;
+    *) INSTALL[$key]=1 ;;
     esac
 done
 
@@ -60,8 +60,8 @@ Debian)
     if want chrome; then
         sudo install -d -m 0755 /etc/apt/keyrings
         sudo curl -fsSL https://dl.google.com/linux/linux_signing_key.pub -o /etc/apt/keyrings/google.asc
-        echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google.asc] https://dl.google.com/linux/chrome/deb/ stable main" \
-            | sudo tee /etc/apt/sources.list.d/google-chrome.list >/dev/null
+        echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google.asc] https://dl.google.com/linux/chrome/deb/ stable main" |
+            sudo tee /etc/apt/sources.list.d/google-chrome.list >/dev/null
         pkgs+=(google-chrome-stable)
     fi
     want zathura && pkgs+=(zathura zathura-pdf-poppler)
@@ -98,11 +98,13 @@ EOF
     want orcaslicer && sudo dnf copr enable -y chirikrat/OrcaSlicer-rpm && pkgs+=(orca-slicer)
     want prismlauncher && sudo dnf copr enable -y g3tchoo/prismlauncher && pkgs+=(prismlauncher)
     want r2modman && sudo dnf copr enable -y garecrow/r2modmanplus && pkgs+=(r2modman)
-    sudo dnf install -y "${pkgs[@]}"
-    if want discord && ! rpm -q discord >/dev/null 2>&1; then
-        curl -fsSL "https://discord.com/api/download?platform=linux&format=rpm" -o /tmp/discord.rpm
-        sudo dnf install -y --nogpgcheck /tmp/discord.rpm
+    if want discord; then
+        # enable nonfree repo
+        fedora_release="$(rpm -E %fedora)"
+        sudo dnf install -y "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_release}.noarch.rpm"
+        pkgs+=(discord)
     fi
+    sudo dnf install -y "${pkgs[@]}"
     ;;
 Darwin)
     casks=()
@@ -120,9 +122,9 @@ esac
 
 if [[ "$family" != "Darwin" ]]; then
     case "$family" in
-        Archlinux) sudo pacman -S --noconfirm --needed flatpak ;;
-        Debian)    sudo apt-get install -y flatpak ;;
-        RedHat)    sudo dnf install -y flatpak ;;
+    Archlinux) sudo pacman -S --noconfirm --needed flatpak ;;
+    Debian) sudo apt-get install -y flatpak ;;
+    RedHat) sudo dnf install -y flatpak ;;
     esac
     sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     flatpak_apps=()
