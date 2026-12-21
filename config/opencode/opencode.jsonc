@@ -8,9 +8,8 @@
       "settings": {
         "baseURL": "http://127.0.0.1:8090",
         "apiKey": "no-key",
-      },
-      "models": {
-        "qwen4-35b-a3b-uncensored": {
+        "models": {
+          "qwen4-35b-a3b-uncensored": {},
           "modelID": "qwen4-35b-a3b-uncensored",
           "capabilities": {
             "tools": true,
@@ -33,7 +32,7 @@
       },
       "models": {
         "deepseek-v4.1-flash-1017-uncensored": {
-          "modelID": "deepseek-v4.1-flash-1017-uncensored",
+          "modelID": "deepseek-v4.1-flash-1214-uncensored",
           "name": "DeepSeek V4.1 Flash Uncensored",
           "capabilities": {
             "tools": true,
