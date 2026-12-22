@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llamacpp/qwen4-35b-a3b-uncensored",
+  "model": "deepseek-v4.1-flash-1214-uncensored",
   "providers": {
     "llamacpp": {
       "name": "llama.cpp (Local)",
